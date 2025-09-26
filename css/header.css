@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* --- AUTO-ADDED: Accessibility, variables and responsive helpers --- */
+
+/* universal box-sizing */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.col {
+    flex: 1 1 0;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.navbar {
+    background: #111111;
+    transition: background-color 0.3s ease;
+    padding: 1.25rem 0;
+    height: 111px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    width: 1240px;
+    justify-content: space-between;
+    /* width: 100%; Keep logo left, nav right */
+    padding: 0 15px;
+}
+
+.navbar .logo {
+    background-image: url("../img/LOGO.png");
+    background-size: 190px 30px;
+    background-repeat: no-repeat;
+    width: 200px;
+    height: 30px;
+    margin-left: 0;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 992px) {
+    .navbar .logo {
+        background-image: url("../img/LOGO 3.png");
+        background-size: 40px 30px;
+        background-repeat: no-repeat;
+        width: 40px;
+        height: 30px;
+        margin-left: 0;
+        flex: 0 0 auto;
+    }
+
+    .reviews-section {
+        display: none;
+    }
+}
+
+/* Only show toggler on mobile */
+.navbar-toggler {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0.25rem;
+    display: none;
+    /* Hide by default */
+}
+
+@media (max-width: 991.98px) {
+    .navbar-toggler {
+        display: block;
+        margin-left: auto;
+        z-index: 1001;
+    }
+
+    /* Offcanvas/menu fullscreen on mobile */
+    .navbar-collapse {
+        position: fixed;
+        top: 111px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 111px);
+        background: #111111;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        justify-content: flex-start;
+        align-items: flex-start;
+        overflow-y: auto;
+        transition: all 0.3s ease-in-out;
+        z-index: 1000;
+        margin-left: 0;
+    }
+
+    .navbar-collapse::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Contact Us button: center, stack after mobile menus */
+    #b1.cta-button {
+        position: relative;
+        left: auto;
+        right: auto;
+        text-align: start;
+    }
+
+    /* Mobile menus: align left, stack vertically */
+    .navbar-nav.d-lg-none {
+        display: flex;
+        flex-direction: column;
+        margin-left: 175px;
+        position: relative;
+        bottom: 180px;
+    }
+
+    /* Hero for mobile: centering, no overlap */
+    .hero11 {
+        padding: 20px;
+        margin: 40px 0;
+        width: 100%;
+        text-align: start;
+    }
+
+    .hero11 h1,
+    .hero11 p {
+        text-align: left;
+        width: 100%;
+    }
+}
+
+/* Desktop nav menu spacing */
+@media (min-width: 992px) {
+    .collapse.navbar-collapse {
+        flex-grow: 1;
+        justify-content: flex-end;
+    }
+
+    .navbar-nav.me-auto {
+        margin-left: 50px;
+    }
+}
+
+@media (min-width:662px) {
+    .navbar-collapse {
+        padding: 0rem;
+    }
+
+}
+
+/* Toggler icon (unchanged, should work fine if Bootstrap JS is present) */
+.toggler-icon {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: white;
+    margin: 6px auto;
+    transition: all 0.3s ease-in-out;
+    border-radius: 2px;
+}
+
+.navbar-toggler.collapsed .top-bar,
+.navbar-toggler.collapsed .bottom-bar {
+    transform: none;
+}
+
+.navbar-toggler.collapsed .middle-bar {
+    opacity: 1;
+}
+
+.navbar-toggler:not(.collapsed) .top-bar {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar-toggler:not(.collapsed) .middle-bar {
+    opacity: 0;
+}
+
+.navbar-toggler:not(.collapsed) .bottom-bar {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Contact Us button base styling (unchanged, only positioning fixed) */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(145deg, #6147BD, #6147BD);
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 999px;
+    
+    
+    cursor: pointer;
+    position: relative;
+    width: 150px;
+    box-shadow: 0 4px 10px rgba(132, 94, 247, 0.5);
+    font-family: sans-serif;
+    text-decoration: none;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+	
+	/* Get Your Quote Now */
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 28px;
+/* identical to box height, or 175% */
+text-align: center;
+
+color: #FFFFFF;
+
+
+	
+}
+.mt120{margin-top:120px;}
+
+/* Nav links: no change, just color and hover */
+.navbar-nav .nav-link {
+    color: #a3a3ac;
+    margin-right: 1.5rem;
+    
+    transition: color 0.15s;
+    font-size: 1.05rem;
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 400;
+	font-size: 16px;
+
+}
+
+.navbar-nav .nav-link.active {
+    color: #ebeaee;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ebeaee;
+    text-decoration: underline;
+}

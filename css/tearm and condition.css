@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  --primary-bg: #181818;
+  --text-main: #ececec;
+  --text-secondary: #bbbbbb;
+  --accent: #7268f7;
+  --container-width-desktop: 1240px;
+  --container-width-mobile: 96vw;
+  --content-font-size: 20px;
+  --content-font-weight: 300;
+  --content-line-height: 28px;
+  --section-gap-desktop: 56px;
+  --section-gap-mobile: 16px;
+  --title-font-size: 2.2rem;
+  --title-font-weight: 700;
+  --section-gap-desktop: 56px;
+  /* Desktop ke liye */
+  --section-gap-mobile: 25px;
+  /* Mobile ke liye */
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #111;
+  color: var(--text-main);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Terms Container */
+.terms-container {
+  max-width: var(--container-width-desktop);
+  width: 100%;
+  margin: var(--section-gap-desktop) auto;
+  padding: 32px 40px;
+  background: #111;
+  border-radius: 8px;
+}
+
+.terms-title {
+  text-align: center;
+  font-size: 64px;
+  font-weight: var(--title-font-weight);
+  margin-bottom: 4px;
+}
+
+.terms-desc {
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: 20px;
+  margin-bottom: var(--section-gap-desktop);
+}
+
+.section {
+  margin-bottom: var(--section-gap-desktop);
+}
+
+.section h2 {
+  font-size: 1.12rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.section p,
+.section ul,
+.section li {
+  font-size: var(--content-font-size);
+  font-weight: var(--content-font-weight);
+  line-height: var(--content-line-height);
+  margin: 0 0 6px 0;
+  color: var(--text-main);
+}
+
+.section ul {
+  padding-left: 21px;
+  margin: 0;
+}
+
+.section ul li {
+  margin-bottom: 6px;
+}
+
+.contact-email {
+  font-size: 1rem;
+  margin-top: 10px;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .terms-container {
+    padding: 24px 13px;
+    margin: 32px auto;
+  }
+
+  .terms-title {
+    font-size: 32px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 367px;
+    margin: 0 auto;
+  }
+
+  .terms-container {
+    padding: 18px 8px;
+    margin: 20px auto;
+    max-width: var(--container-width-mobile);
+  }
+
+  .section {
+    margin-bottom: var(--section-gap-mobile);
+  }
+}
+
+.section {
+  margin-bottom: var(--section-gap-desktop);
+  /* Desktop default */
+}
+
+.f24{
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+/* identical to box height, or 133% */
+
+color: #F5F5F5;
+
+}
+.f20{ color:#E0E0E0 !important; /* UX Pacific is a user experience design consultancy specializing in UI/UX design, UX audits, research, and digital product design. All content, design materials, and intellectual property on this website are owned by or licensed to UX Pacific. */
+
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 300;
+font-size: 20px !important;
+
+
+}
+
+/* Mobile responsive spacing */
+@media (max-width: 600px) {
+  .terms-container {
+    padding: 18px 8px;
+    margin: 20px auto;
+    max-width: var(--container-width-mobile);
+  }
+
+  .section {
+    margin-bottom: var(--section-gap-mobile);
+    /* Mobile spacing between sections */
+  }
+}

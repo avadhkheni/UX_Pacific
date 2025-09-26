@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+  background: rgba(40, 30, 60, 0.54);
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 6px 64px rgba(90, 50, 140, 0.17);
+  max-width: 682px;
+  /* Desktop size */
+  height: 567px;
+  width: 90%;
+  padding: 34px 18px 28px 18px;
+  position: relative;
+  text-align: center;
+}
+
+/* ✅ Icon Circle */
+.modal-icon-bg {
+  width: 238px;
+  /* desktop size */
+  height: 238px;
+  /* square circle */
+  margin: 0 auto 18px auto;
+  border-radius: 50%;
+  background: url("../img/check.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ✅ Title (h2) */
+.modal-box h2 {
+  color: #322944;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  /* desktop */
+  line-height: 48px;
+  text-align: center;
+  margin: 9px 0 11px 0;
+}
+
+/* ✅ Paragraph (desc) */
+.modal-desc {
+  color: #525178;
+  font-size: 18px;
+  /* approx 502×54 text block */
+  line-height: 28px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  text-align: center;
+  width: 502px;
+  /* as per your given size */
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+/* ❌ Close Button */
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f7c2cb;
+  color: #c22d2d;
+  border: none;
+  border-radius: 50%;
+  font-size: 22px;
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🔹 Mobile Screen Styling */
+@media (max-width: 768px) {
+  .modal-box {
+    max-width: 306px;
+    height: 253px;
+    padding: 20px 14px;
+  }
+
+  .modal-icon-bg {
+    width: 120px;
+    height: 120px;
+  }
+
+  .modal-box h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .modal-desc {
+    font-size: 13px;
+    line-height: 20px;
+    width: 90%;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9900;
+  background: rgba(40, 30, 60, 0.54);
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 24px;
+  /* आपके design के हिसाब से */
+  box-shadow: 0 6px 64px rgba(90, 50, 140, 0.17);
+  max-width: 682px;
+  /* Desktop size */
+  height: 567px;
+  width: 90%;
+  padding: 34px 18px 28px 18px;
+  position: relative;
+  text-align: center;
+}
+
+/* 🔹 Mobile Screen Styling */
+@media (max-width: 768px) {
+  .modal-box {
+    max-width: 306px;
+    /* Mobile width */
+    height: 253px;
+    /* Mobile height */
+    padding: 20px 14px;
+  }
+
+  .modal-icon-bg {
+    width: 120px;
+    /* छोटा icon background */
+    height: 80px;
+  }
+
+  .modal-box h2 {
+    font-size: 1rem;
+  }
+
+  .modal-desc {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* FORM */
+.contact-form {
+  width: 80vw;
+  max-width: 1200px;
+  min-width: 320px;
+  margin: 30px auto 28px auto;
+  background: transparent;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.form-row {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.half {
+  width: 49%;
+}
+
+.form-group label {
+  margin-bottom: 10px;
+  
+  /* Name */
+
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 28px;
+/* or 140% */
+
+color: #E0E0E0;
+
+
+
+  
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: #161318;
+  border: 1px solid #3a304d;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #eee;
+  font-size: 1rem;
+  margin-bottom: 2px;
+  outline: none;
+  width: 100%;
+}
+
+textarea {
+  height: 80px;
+}
+
+.checkbox-label {
+  font-size: 0.98rem;
+  color: #ded6dc;
+}
+
+.checkbox-label a {
+  color: #b9a4ff;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.submit-btn {
+  border: 2px solid #6147BD;
+  border-radius: 50px;
+  padding: 10px 100px;
+
+  margin-top: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 16px rgba(125, 95, 255, 0.08);
+  
+  /* Rectangle 5220 */
+
+/* Get Started */
+
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 28px;
+/* identical to box height, or 140% */
+
+color: #6147BD;
+
+/* Rectangle 5220 */
+
+
+
+
+background: linear-gradient(0deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), #DED7EF;
+
+
+}
+
+/*.submit-btn:hover {
+  background: #fff;
+  color:#6147BD;
+  border-color: linear-gradient(#555555, #111111);
+
+}*/
+
+/* Responsive: on small screens form remains at 80vw */
+@media (max-width: 800px) {
+  .contact-form {
+    width: 80vw;
+    max-width: 100vw;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 550px) {
+  .contact-form {
+    width: 90vw;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-group.half {
+    width: 100%;
+  }
+}

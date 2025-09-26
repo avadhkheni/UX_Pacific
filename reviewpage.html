@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Testimonial Card (Exact replica)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --card-w: 251px;
+      /* outer width provided */
+      --card-h: 234px;
+      /* outer height provided */
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f3f6;
+      font-family: Inter, system-ui, Arial
+    }
+
+    /* Outer rotated card */
+    .card-wrap {
+      /* keep a wrapper to position the card nicely on page */
+      padding: 40px;
+    }
+
+    .card {
+      width: var(--card-w);
+      height: var(--card-h);
+      background: linear-gradient(180deg, #5a3d89 0%, #61479b 100%);
+      border-radius: 12px;
+      transform: rotate(-9.61deg);
+      box-shadow: 0 18px 30px rgba(20, 18, 30, 0.35);
+      color: #fff;
+      position: relative;
+      overflow: visible;
+      padding: 18px 18px 18px 18px;
+    }
+
+    /* Project / Workshop pill (top-right) using the sizes provided */
+    .pill {
+      position: absolute;
+      right: 18px;
+      /* approximate placement based on left values supplied */
+      top: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      padding: 6px 10px;
+      font-size: 8px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-weight: 400;
+      width: 120px;
+      /* user-specified width for pill */
+      height: 20px;
+      /* specified */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* stars at top-left */
+    .stars {
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .stars svg {
+      width: 14px;
+      height: 14px
+    }
+
+    /* quote text block (italic) using given font-size and line-height */
+    .quote {
+      position: absolute;
+      left: 18px;
+      top: 44px;
+      width: 220px;
+      /* provided */
+      height: 115px;
+      /* provided */
+      font-style: italic;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 23px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* bottom-right author block */
+    .author {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 220px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: 0 0 42px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .author-info {
+      display: flex;
+      flex-direction: column
+    }
+
+    .author-info .name {
+      font-weight: 700;
+      font-size: 13px
+    }
+
+    .author-info .title {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px
+    }
+
+    /* small decorative rectangle behind author name (as seen in original) */
+    .author-badge {
+      position: absolute;
+      right: 18px;
+      bottom: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    /* Responsive helper - keep card crisp on zoom */
+    @media (max-width:420px) {
+      .card {
+        transform: scale(0.92) rotate(-9.61deg)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card-wrap">
+    <div class="card" role="group" aria-label="testimonial card">
+
+      <div class="stars" aria-hidden="true">
+        <!-- five small stars -->
+        <svg viewBox="0 0 24 24" fill="#ffd166" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="#ffd166" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="#ffd166" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="#ffd166" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="#ffd166" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z" />
+        </svg>
+      </div>
+
+      <div class="pill">Project Experience</div>
+
+      <div class="quote">“Gained deeper knowledge, especially through the process of creating the hero and I understood
+        how structure and design come together!”</div>
+
+      <div class="author">
+        <div class="avatar">
+          <!-- reference image provided by the user/developer -->
+          <img src="img/Oval.png" alt="avatar">
+        </div>
+        <div class="author-info">
+          <div class="name">Dr. Vishal Singh</div>
+          <div class="title">CEDAR Himalaya</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

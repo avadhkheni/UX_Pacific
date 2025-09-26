@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Book a free UX audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Google Fonts (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pacific.css">
+  <link rel="stylesheet" href="css/collaborations.css">
+  <link rel="stylesheet" href="css/header.css">
+</head>
+<style>
+  .modal-overlay {
+  display: none; /* by default hidden */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Jab show class mile tab visible hoga */
+.modal-overlay.show {
+  display: flex;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Modal box animation */
+.modal-box {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  transform: scale(0.7);
+  opacity: 0;
+}
+
+.modal-overlay.show .modal-box {
+  animation: scaleIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+  /* Modal box animation */
+  .modal-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    transform: scale(0.7);
+    opacity: 0;
+    animation: scaleIn 0.5s ease forwards;
+
+  }
+
+  @keyframes scaleIn {
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Icon rotation */
+  .modal-icon-bg {
+    font-size: 60px;
+    margin: 15px auto;
+    color: #ff5722;
+    animation: rotateIcon 3s ease-in-out infinite;
+  }
+
+  @keyframes rotateIcon {
+    0% {
+      transform: rotate(-80deg) scale(1);
+    }
+
+    50% {
+      transform: rotate(0deg) scale(1);
+      opacity: 1;
+    }
+    100%{
+      transform: rotate(-70deg) scale(1);
+      opacity: 1;
+
+    }
+  }
+
+  .about-header {
+    position: relative;
+    text-align: center;
+    max-width: 100%;
+    height: 277px;
+    background: #111;
+    /* fallback color */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* ensure animation stays inside header */
+  }
+
+  /* Gallery inside header */
+  .gallery-container {
+    position: absolute;
+    top: -110px;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+    border-radius: 0px;
+    /* optional, can remove */
+  }
+
+  .animated-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    filter: brightness(0.5) blur(1.8px);
+    transition: opacity 0.4s cubic-bezier(.94, -0.07, .35, 1.04), filter 0.33s;
+    z-index: 2;
+  }
+
+  .active {
+    opacity: 1;
+    filter: brightness(1.17) blur(0px) drop-shadow(0 0 30px #a78bfa99);
+    animation: lightningFlash 0.43s cubic-bezier(.38, 1.41, .77, .93);
+    z-index: 2;
+  }
+
+  @keyframes lightningFlash {
+    0% {
+      filter: brightness(2) blur(0.2px);
+    }
+
+    30% {
+      filter: brightness(1.7) blur(0px);
+    }
+
+    55% {
+      filter: brightness(1.1) blur(0px);
+    }
+
+    70% {
+      filter: brightness(1.27) blur(0.05px);
+    }
+
+    100% {
+      filter: brightness(1.17) blur(0px);
+    }
+  }
+
+  /* Heading and badge on top */
+  .about-header h1 {
+    font-size: 64px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 3;
+		font-family: 'DM Sans';
+font-style: normal;
+font-weight: 600;
+text-transform: capitalize;
+
+color: #F5F5F5;
+    /* above animation */
+    /* above animation */
+  }
+
+  .innovation-badge-exact {
+      position: relative;
+      z-index: 3;
+	  
+	  /* Crafting Digital Experiences That Matter */
+
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 32px;
+/* identical to box height, or 133% */
+text-align: center;
+
+color: #E0E0E0;
+
+
+    }
+
+  .innovation-badge-exact span {
+    color: #a78bfa;
+    font-weight: 700;
+  }
+
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* always 2 columns */
+    gap: 1.5rem;
+    /* spacing between cards */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .card-glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-glass img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .card-text {
+    color: #ddd;
+    font-size: 1rem;
+  }
+
+  /* Optional: responsive gap for small screens */
+  @media (max-width: 768px) {
+    .cards-container {
+      grid-template-columns: repeat(2, 1fr);
+      /* still 2 columns */
+      gap: 1rem;
+    }
+    .about-header h1{
+      font-size: 32px;
+    }
+  }
+
+  .process-list li {
+    margin-bottom: 1.2em;
+    font-size: 1.05rem;
+    position: relative;
+    padding-left: 1.25em;
+  }
+
+  /* Separator line between items */
+  .process-list li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 6px;
+    /* start of line */
+    bottom: -0.6em;
+    /* space below text */
+    width: 1px;
+    /* full width of li */
+    height: 80px;
+    /* thickness of line */
+    background: linear-gradient(90deg, #a78bfa 30%, #6366f1 70%);
+  }
+
+  .projects-section {
+    margin: 2rem 0;
+  }
+
+  .projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .section-title span {
+    color: #624AB2;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* हमेशा 2 columns */
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: rgba(35, 34, 60, 0.48);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #32334b;
+  }
+
+  .project-img {
+    width: 100%;
+    display: block;
+    border-bottom: 1px solid #32334b;
+  }
+
+  .project-content {
+    padding: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .meta-text {
+    font-size: 0.85rem;
+    color: #a78bfa;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-text {
+    font-size: 0.95rem;
+    color: #b2bad6;
+  }
+  
+</style>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <img src="img/LOGO.png" width="200" id="myImage">
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="toggler-icon top-bar"></span>
+        <span class="toggler-icon middle-bar"></span>
+        <span class="toggler-icon bottom-bar"></span>
+      </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 justify-content-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Project</a></li>
+      </ul>
+	  
+	  <ul class="navbar-nav d-lg-none text-end">
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Career</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Collaborations.html">Collaborations</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="faq.html">FAQ</a>
+          </li>
+        </ul>
+		
+		<section class="hero11 d-lg-none text-center mt-3">
+          <h1>Start your UI/UX Journey</h1>
+          <p>with creativity, innovation, and modern design.</p>
+        </section>
+      
+		<form class="d-flex">
+        
+        <a href="contact.html" style="width:155px; height:42px; text-decoration:none;" class="cta-button">
+          Contact Us <span class="arrow"></span>
+        </a>
+      </form>
+	  
+    </div>
+  </div>
+</nav>
+
+
+  <!-- end nav -->
+  <section class="about-header">
+    <h1>Book a  UX audit</h1>
+    <h1 style="font-size: 20px;">Last Updated: May 22, 2025</h1>
+    <div class="gallery-container">
+       <img src="img/bg_ani.gif" class="" id="" alt="Image 1">
+	<!--  <img src="img/Property 1=Group 79.png" class="animated-img active" id="img1" alt="Image 1">
+      <img src="img/Property 1=Group 81.png" class="animated-img" id="img2" alt="Image 2"> 
+      <img src="img/Property 1=Group 83 (1).png" class="animated-img" id="img3" alt="Image 3"> -->
+    </div>
+    <script>
+      const imgs = [
+        document.getElementById('img1'),
+        document.getElementById('img2'),
+        document.getElementById('img3')
+      ];
+      let index = 0;
+
+      function showNextImage() {
+        imgs.forEach(img => img.classList.remove('active'));
+        imgs[index].classList.add('active');
+
+        const delay = (index === 1) ? 500 : 1200;
+        index = (index + 1) % imgs.length;
+        setTimeout(showNextImage, delay);
+      }
+
+      setTimeout(showNextImage, 1200);
+      document.addEventListener("DOMContentLoaded", function () {
+      const mediaQuery = window.matchMedia("(max-width: 900px)");
+      const img = document.getElementById("myImage");
+
+      function checkScreenSize(e) {
+        if (e.matches) {
+          // Screen 900px ya usse kam
+          img.src = "img/LOGO 3.png";
+          img.style.width="50px"
+        } else {
+          // Screen 900px se badi
+          img.src = "img/LOGO.png";
+          img.style.width="200px";
+        }
+      }
+
+      // Page load pe check karna
+      checkScreenSize(mediaQuery);
+
+      // Resize hone par check karna
+      mediaQuery.addEventListener("change", checkScreenSize);
+    });
+    </script>
+    
+  </section>
+  <div class="about-desc mt-4 mb-5 shadow" style="height: 130px; text-align:center">
+    Your users deserve better we’ll spot the UX red flags before they do, and it won’t<br>
+    cost you a thing (no strings attached!).
+  </div>
+  <main>
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-box">
+        <button class="close-modal"><i class="fas fa-times"></i></button>
+        <div class="modal-icon-bg">
+          <i class="fas1"></i>
+        </div>
+        <h2>Form received, loud and clear! <span>📭</span></h2>
+        <p class="modal-desc">You've officially entered our user journey! <br>
+          Our crew's on it and you'll hear from us within 2-3 business days.</p>
+      </div>
+    </div>
+    <!-- Form -->
+    <form class="ux-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email address">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="+91 | xxxxx-xxxxx">
+        </div>
+        <div class="form-field">
+          <label for="company">Company / Organization</label>
+          <input type="text" id="company" placeholder="Company/Organization name">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="link">Project Link</label>
+          <input type="url" id="link" placeholder="Enter link here">
+        </div>
+        <div class="form-field">
+          <label for="industry">Industry</label>
+          <select id="industry">
+            <option>Select your Industry</option>
+            <option>E-commerce</option>
+            <option>Healthcare services</option>
+            <option>Financial services</option>
+            <option>SaaS</option>
+            <option>Education & Elearning</option>
+            <option>Media & Entertainment</option>
+            <option>Travel & Hospitality</option>
+            <option>Real estate</option>
+            <option>Government services</option>
+            <option>Public services</option>
+            <option>Telecommunication</option>
+            <option>IT Services</option>
+            <option>Design & Communication</option>
+            <option>Automotive</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkbox-grid">
+        <div class="checkbox-group">
+          <label class="group-label">What platforms are you looking for UX audit?</label>
+          <label><input type="checkbox"> Website</label>
+          <label><input type="checkbox"> Mobile app</label>
+          <label><input type="checkbox"> Web app</label>
+          <label><input type="checkbox"> Other</label>
+        </div>
+
+        <div class="checkbox-group">
+          <label class="group-label">What are your goals for this UX audit?</label>
+          <label><input type="checkbox"> Accessibility review</label>
+          <label><input type="checkbox"> Enhance usability</label>
+          <label><input type="checkbox"> Get expert validation</label>
+          <label><input type="checkbox"> Heuristic Evaluation</label>
+        </div>
+      </div>
+      <div class="checkbox-grid2">
+        <label class="group-label">What platforms are you looking for UX audit?</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Website</label>
+          <label><input type="checkbox"> Mobile app</label>
+          <label><input type="checkbox"> Web app</label>
+          <label><input type="checkbox"> Other</label>
+        </div>
+
+        <label class="group-label">What are your goals for this UX audit?</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Accessibility review</label>
+          <label><input type="checkbox"> Enhance usability</label>
+          <label><input type="checkbox"> Get expert validation</label>
+          <label><input type="checkbox"> Heuristic Evaluation</label>
+        </div>
+      </div>
+
+      <div class="form-field1">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="We’re listening — drop your design concerns here...."></textarea>
+      </div>
+     <style>
+        .custom-checkbox {
+  accent-color: #6366f1; /* tick ka color & background dono change hoga */
+}
+.hidden-checkbox {
+  display: none; /* default checkbox hide */
+}
+
+.custom-box {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: middle;
+  position: relative;
+  cursor: pointer;
+}
+
+/* ✔ banane ke liye */
+.hidden-checkbox:checked + .custom-box::after {
+  content: "✔";
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  font-size: 16px;
+  color: #6366f1; /* ✅ Yahan tick ka color set hoga */
+}
+      </style>
+      <div class="form-row">
+        <label class="checkbox-label">
+           <input type="checkbox" class="hidden-checkbox">
+  <span class="custom-box"></span>
+          Agree to <a href="#">Terms & Condition</a> of UXPacific
+        </label>
+      </div>
+
+       <button type="submit" class="submit-btn">Submit Now</button>
+    </form>
+  </main>
+
+
+ <!-- CTA Section -->
+  <section class="cta-section">
+
+    <!-- Dots Background (desktop only) -->
+    <div class="dots-bg desktop-only">
+      <canvas id="dots-canvas"></canvas>
+    </div>
+
+    <div class="cta-container">
+      <!-- Left Content -->
+      <div class="cta-text" style="padding:20px;">
+        <h1>
+          Start your <span>UI/UX</span> journey with <br>
+          <span class="highlight">UXPacific Team</span>
+        </h1>
+        <p class="mt-4 mb-4" style="font-size:14px;">
+          Build your site effortlessly and showcase your work with confidence. <br> Ready to stand out? Get started today!
+        </p>
+        <a style="width:165px; height:42px; text-decoration:none;" class="cta-button">
+          Get in touch <span class="arrow"></span>
+        </a>
+      </div>
+      <div class="cta-blur-overlay"></div>
+      <!-- Right Image -->
+      <div class="cta-image">
+        <img src="img/Rectangle 5192.png" alt="UX Design" />
+      </div>
+    </div>
+  </section>
+
+   <style>
+    /* Footer Base */
+    @media (max-width: 768px) {
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+      }
+
+      .social-icons {
+        padding-top: 0px !important;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-copy {
+        margin-top: 5px;
+        font-size: 11px;
+      }
+
+      .footer-policies {
+        font-size: 10px;
+      }
+    }
+
+    .social-icons {
+      padding-top: 50px;
+    }
+
+    .social-icons a:hover {
+      background: #444;
+    }
+
+    /* Links + Contact Row */
+    .footer-links-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding:0 0px 20px;
+      font-size: 14px;
+    }
+
+    /* Bottom Bar */
+    .footer-bottom {
+      border-top: 1px solid #333;
+      text-align: center;
+      color: #aaa;
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .footer-policies {
+      margin-bottom: 18px;
+      margin-top: 20px;
+    }
+
+    .footer-copy {
+      margin-bottom: 18px;
+      margin-top: 20px;
+    }
+	
+	.ft_link{font-family: 'DM Sans';
+			font-style: normal;
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 28px;
+			color: #F5F5F5;
+			}
+
+.q_link{list-style: none; padding: 0;}
+.q_link li{padding:6px 0px;}
+.q_link li a{font-family: 'Inter';
+		font-style: normal;
+		font-weight: 200;
+		font-size: 16px;
+		line-height: 24px;
+		color: #E0E0E0;
+		text-decoration: none;
+		}
+.f_cnt{font-family: 'Inter';
+		font-style: normal;
+		font-weight: 200;
+		font-size: 16px;
+		line-height: 24px;
+		color: #E0E0E0;
+		text-decoration: none;}		
+		
+		.row {
+    display: flex
+;
+    flex-wrap: wrap;
+    gap: inherit;
+}
+  </style>
+  
+  <div class="container">
+	<div class="row">
+		<div class="col-md-5 ">
+		<div class="footer-logo">
+          <img src="img/LOGO.png" alt="UX PACIFIC Logo">
+        </div>
+		<div class="social-icons">
+          <a href="#"><img src="img/in.png"></a>
+          <a href="#"><img src="img/be.png"></a>
+          <a href="#"><img src="img/inst.png"></a>
+        </div>
+		</div>
+		<div class="col-md-2">
+			 <h4 class="ft_link">Quick Links</h4>
+          <ul class="q_link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="project.html">Project</a></li>
+          </ul>
+		</div>
+		<div class="col-md-2">
+			<h4 class="ft_link">Support</h4>
+          <ul class="q_link">
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="Collaborations.html">Collaboration</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+		</div>
+		<div class="col-md-3">
+			<h4 class="ft_link">Contact Details</h4>
+          <p class="f_cnt"><i class="fas fa-map-marker-alt"></i> 404, Capstone Building, Kalgi Cross Road, Ahmedabad</p>
+          <p class="f_cnt"><i class="fas fa-phone"></i> 92740-61063</p>
+          <p class="f_cnt"><i class="fas fa-envelope"></i> social@uxpacific.com</p>
+		</div>
+		
+	</div>
+  </div>
+
+<footer class="footer">
+    
+    <!-- Bottom Bar -->
+     <!-- desktop screen -->
+     <div class="container pt-4 pb-3 d-none d-md-block" style="border-top:1px solid rgb(245 245 245 / 40%);">
+  <div class="row">
+    <div class="col col-md-6">
+      <p class="" style="color:#E0E0E0;">© 2025 Uxpacific. All rights reserved.</p>
+    </div>
+    <div class="col col-md-6 footer-policies mb-0 mt-0" style="text-align:right;">
+      <a href="privacy and policy.html">Privacy Policy</a>|
+        <a href="cookies privacy.html">Cookie Policy</a>|
+        <a href="tearm and condition.html">Terms & Conditions</a>
+    </div>
+    
+  </div>
+</div>
+<!-- mobile screen -->
+	<div class="container pt-4 pb-3 d-block d-md-none" style="border-top:1px solid rgb(245 245 245 / 40%);" class="boot1">
+  <div class="row align-items-center">
+    
+    <!-- © Text: Mobile me niche, Desktop me left -->
+    <div class="col-12 col-md-6 order-2 order-md-1 text-center text-md-start">
+      <p style="color:#E0E0E0;">© 2025 Uxpacific. All rights reserved.</p>
+    </div>
+
+    <!-- Policies: Mobile me upar, Desktop me right -->
+    <div class="col-12 col-md-6 footer-policies mb-0 mt-0 order-1 order-md-2 text-center text-md-end">
+      <a href="privacy and policy.html">Privacy Policy</a> |
+      <a href="cookies privacy.html">Cookie Policy</a> |
+      <a href="tearm and condition.html">Terms & Conditions</a>
+    </div>
+
+  </div>
+</div>
+	
+    
+ </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+  const modal = document.getElementById("modal-overlay");
+  const closeBtn = document.querySelector(".close-modal");
+  const form = document.querySelector(".ux-form"); // sahi form select kiya
+
+  // Modal show karne ka function
+  function showModal() {
+    modal.classList.add("show"); // class add karke animation chalega
+
+    // Confetti effect
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+  }
+
+  // Form submit pe modal khulega
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); // page reload stop
+    showModal();
+    window.scrollTo(0, 0);
+  });
+
+  // Close button pe modal band hoga
+  closeBtn.addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+  </script>
+
+
+  <script src="js/home.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

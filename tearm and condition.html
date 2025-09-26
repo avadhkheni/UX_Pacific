@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>home</title>
+  <link rel="shortcut icon" href="img/LOGO 2.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Google Fonts (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/tearm and condition.css">
+  <link rel="stylesheet" href="css/header.css">
+</head>
+<style>
+  .about-header {
+    position: relative;
+    text-align: center;
+    max-width: 100%;
+    height: auto;
+    background: #111;
+    /* fallback color */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+	margin-top:167px;
+	
+    /* ensure animation stays inside header */
+  }
+
+  /* Gallery inside header */
+  
+  /* Heading and badge on top */
+  .about-header h1 {
+    font-size: 64px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 3;
+	font-family: 'DM Sans';
+font-style: normal;
+font-weight: 600;
+text-transform: capitalize;
+
+color: #F5F5F5;
+
+    /* above animation */
+  }
+  
+  .lastup{
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+color: #E0E0E0;
+}
+
+  .innovation-badge-exact {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .innovation-badge-exact span {
+    color: #a78bfa;
+    font-weight: 700;
+  }
+
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* always 2 columns */
+    gap: 1.5rem;
+    /* spacing between cards */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .card-glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-glass img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .card-text {
+    color: #ddd;
+    font-size: 1rem;
+  }
+
+  /* Optional: responsive gap for small screens */
+  @media (max-width: 768px) {
+    .cards-container {
+      grid-template-columns: repeat(2, 1fr);
+      /* still 2 columns */
+      gap: 1rem;
+    }
+    .about-header h1 {
+    font-size: 24px;
+    }
+  }
+
+  .process-list li {
+    margin-bottom: 1.2em;
+    font-size: 1.05rem;
+    position: relative;
+    padding-left: 1.25em;
+  }
+
+  /* Separator line between items */
+  .process-list li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 6px;
+    /* start of line */
+    bottom: -0.6em;
+    /* space below text */
+    width: 1px;
+    /* full width of li */
+    height: 80px;
+    /* thickness of line */
+    background: linear-gradient(90deg, #a78bfa 30%, #6366f1 70%);
+  }
+
+  .projects-section {
+    margin: 2rem 0;
+  }
+
+  .projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .section-title span {
+    color: #624AB2;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* हमेशा 2 columns */
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: rgba(35, 34, 60, 0.48);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #32334b;
+  }
+
+  .project-img {
+    width: 100%;
+    display: block;
+    border-bottom: 1px solid #32334b;
+  }
+
+  .project-content {
+    padding: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .meta-text {
+    font-size: 0.85rem;
+    color: #a78bfa;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-text {
+    font-size: 0.95rem;
+    color: #b2bad6;
+  }
+</style>
+
+<body>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const mediaQuery = window.matchMedia("(max-width: 900px)");
+      const img = document.getElementById("myImage");
+
+      function checkScreenSize(e) {
+        if (e.matches) {
+          // Screen 900px ya usse kam
+          img.src = "img/LOGO 3.png";
+          img.style.width="50px"
+        } else {
+          // Screen 900px se badi
+          img.src = "img/LOGO.png";
+          img.style.width="200px";
+        }
+      }
+
+      // Page load pe check karna
+      checkScreenSize(mediaQuery);
+
+      // Resize hone par check karna
+      mediaQuery.addEventListener("change", checkScreenSize);
+    });
+  </script>
+ <nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <img src="img/LOGO.png" width="200" id="myImage">
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="toggler-icon top-bar"></span>
+        <span class="toggler-icon middle-bar"></span>
+        <span class="toggler-icon bottom-bar"></span>
+      </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 justify-content-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Project</a></li>
+      </ul>
+	  
+	  <ul class="navbar-nav d-lg-none text-end">
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Career</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Collaborations.html">Collaborations</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="faq.html">FAQ</a>
+          </li>
+        </ul>
+		
+		<section class="hero11 d-lg-none text-center mt-3">
+          <h1>Start your UI/UX Journey</h1>
+          <p>with creativity, innovation, and modern design.</p>
+        </section>
+      
+		<form class="d-flex">
+        
+        <a href="contact.html" style="width:155px; height:42px; text-decoration:none;" class="cta-button">
+          Contact Us <span class="arrow"></span>
+        </a>
+      </form>
+	  
+    </div>
+  </div>
+</nav>
+
+  <section class="about-header">
+    <h1>Terms and Conditions</h1>
+	<p class="lastup">Effective Date: May 22, 2025</p>
+
+   
+  </section>
+  <section class="terms-container mt20">
+
+    <h1 class="terms-desc">
+      Welcome to UX Pacific! These Terms and Conditions outline the rules and regulations for using our website, services, and content. By accessing or using our website, you agree to abide by these terms in full. If you do not agree with any part of these terms, please do not use our website.
+    </h1>
+    <hr class="section-divider">
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">1. Company Overview</h1>
+      <p class="f20 mt-4">
+        UX Pacific is a user experience design consultancy specializing in UI/UX design, UX audits, research, and digital product design. All content, design materials, and intellectual property on this website are owned by or licensed to UX Pacific.
+      </p>
+    </div>
+    <hr class="section-divider">
+
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">2. Use of Website</h1>
+      <p class="f20 mt-4">You agree to use the website for lawful purposes only and in a way that does not infringe the rights or restrict the use of others. You must not:</p>
+      <ul>
+        <li class="f20">Use the website for any unlawful, harmful, or fraudulent purpose</li>
+        <li class="f20">Attempt to gain unauthorized access to any part of the website</li>
+        <li class="f20">Use automated tools (scrapers, bots) to extract content</li>
+      </ul>
+    </div>
+    <hr class="section-divider">
+
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">3. Intellectual Property</h1>
+      <p class="f20 mt-4">All logos, graphics, text, UI elements, and creative content are the intellectual property of UX Pacific unless
+        otherwise stated. You may not:</p>
+      <ul>
+        <li class="f20">Copy, distribute, or commercially exploit any content without written permission</li>
+        <li class="f20">Reuse or republish material from UX Pacific without credit or consent</li>
+      </ul>
+    </div>
+    <hr class="section-divider">
+
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">4. User Submissions</h1>
+      <p class="f20 mt-4">By submitting forms, portfolios, or any data to UX Pacific, you agree:</p>
+      <ul>
+        <li class="f20">You own or have rights to the content</li>
+        <li class="f20">UX Pacific has permission to review and respond to your submission</li>
+        <li class="f20">We may store your data as per our Privacy Policy</li>
+        
+      </ul>
+	  <p class="f20">We will never share your information with third parties without your consent</p>
+    </div>
+    <hr class="section-divider">
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">5. Third-Party Links</h1>
+      <p class="f20 mt-4">Our website may include links to third-party sites. UX Pacific has no control over these websites and is not responsible for their content, terms, or policies.</p>
+    </div>
+    <hr class="section-divider">
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">6. Limitation of Liability</h1>
+      <p class="f20">UX Pacific will not be held liable for any damages arising from:</p>
+      <ul>
+        <li class="f20">Inability to access the website</li>
+        <li class="f20">Errors or omissions in website content</li>
+        <li class="f20">Malware or harmful components transmitted from the website</li>
+        
+      </ul>
+	  <p class="f20">All services and content are provided “as is” without warranties</p>
+    </div>
+    <hr class="section-divider">
+
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">7. Modifications</h1>
+      <p class="f20 mt-4">We may update these terms at any time without prior notice. Continued use of the site indicates your acceptance
+        of the updated Terms and Conditions.</p>
+    </div>
+    <hr class="section-divider">
+
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">8. Governing Law</h1>
+      <p class="f20 mt-4">These terms are governed by the laws of India. Any disputes shall be resolved in the courts located in
+        [Ahmedabad/Gujarat].</p>
+    </div>
+    <hr class="section-divider">
+
+    <div class="section mt-5 mb-5">
+      <h1 class="f24">9. Contact Information</h1>
+      <p class="f20 mt-4">For questions or concerns about these terms, please contact us at:</p>
+      <p class="contact-email">📧 social@uxpacific.com</p>
+    </div>
+  </section>
+
+    <style>
+    /* Footer Base */
+    @media (max-width: 768px) {
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+      }
+
+      .social-icons {
+        padding-top: 0px !important;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-copy {
+        margin-top: 5px;
+        font-size: 11px;
+      }
+
+      .footer-policies {
+        font-size: 10px;
+      }
+    }
+
+    .social-icons {
+      padding-top: 50px;
+    }
+
+    .social-icons a:hover {
+      background: #444;
+    }
+
+    /* Links + Contact Row */
+    .footer-links-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding:0 0px 20px;
+      font-size: 14px;
+    }
+
+    /* Bottom Bar */
+    .footer-bottom {
+      border-top: 1px solid #333;
+      text-align: center;
+      color: #aaa;
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .footer-policies {
+      margin-bottom: 18px;
+      margin-top: 20px;
+    }
+
+    .footer-copy {
+      margin-bottom: 18px;
+      margin-top: 20px;
+    }
+	
+	.ft_link{font-family: 'DM Sans';
+			font-style: normal;
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 28px;
+			color: #F5F5F5;
+			}
+
+.q_link{list-style: none; padding: 0;}
+.q_link li{padding:6px 0px;}
+.q_link li a{font-family: 'Inter';
+		font-style: normal;
+		font-weight: 200;
+		font-size: 16px;
+		line-height: 24px;
+		color: #E0E0E0;
+		text-decoration: none;
+		}
+.f_cnt{font-family: 'Inter';
+		font-style: normal;
+		font-weight: 200;
+		font-size: 16px;
+		line-height: 24px;
+		color: #E0E0E0;
+		text-decoration: none;}		
+		
+		.row {
+    display: flex
+;
+    flex-wrap: wrap;
+    gap: inherit;
+}
+  </style>
+  
+  <div class="container">
+	<div class="row">
+		<div class="col-md-5 ">
+		<div class="footer-logo">
+          <img src="img/LOGO.png" alt="UX PACIFIC Logo">
+        </div>
+		<div class="social-icons">
+          <a href="#"><img src="img/in.png"></a>
+          <a href="#"><img src="img/be.png"></a>
+          <a href="#"><img src="img/inst.png"></a>
+        </div>
+		</div>
+		<div class="col-md-2">
+			 <h4 class="ft_link">Quick Links</h4>
+          <ul class="q_link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="project.html">Project</a></li>
+          </ul>
+		</div>
+		<div class="col-md-2">
+			<h4 class="ft_link">Support</h4>
+          <ul class="q_link">
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="Collaborations.html">Collaboration</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+		</div>
+		<div class="col-md-3">
+			<h4 class="ft_link">Contact Details</h4>
+          <p class="f_cnt"><i class="fas fa-map-marker-alt"></i> 404, Capstone Building, Kalgi Cross Road, Ahmedabad</p>
+          <p class="f_cnt"><i class="fas fa-phone"></i> 92740-61063</p>
+          <p class="f_cnt"><i class="fas fa-envelope"></i> social@uxpacific.com</p>
+		</div>
+		
+	</div>
+  </div>
+  <footer class="footer">
+    
+
+    <!-- Bottom Bar -->
+	<!-- Bottom Bar -->
+     <!-- desktop screen -->
+     <div class="container pt-4 pb-3 d-none d-md-block" style="border-top:1px solid rgb(245 245 245 / 40%);">
+  <div class="row">
+    <div class="col col-md-6">
+      <p class="" style="color:#E0E0E0;">© 2025 Uxpacific. All rights reserved.</p>
+    </div>
+    <div class="col col-md-6 footer-policies mb-0 mt-0" style="text-align:right;">
+      <a href="privacy and policy.html">Privacy Policy</a>|
+        <a href="cookies privacy.html">Cookie Policy</a>|
+        <a href="tearm and condition.html">Terms & Conditions</a>
+    </div>
+    
+  </div>
+</div>
+<!-- mobile screen -->
+	<div class="container pt-4 pb-3 d-block d-md-none" style="border-top:1px solid rgb(245 245 245 / 40%);" class="boot1">
+  <div class="row align-items-center">
+    
+    <!-- © Text: Mobile me niche, Desktop me left -->
+    <div class="col-12 col-md-6 order-2 order-md-1 text-center text-md-start">
+      <p style="color:#E0E0E0;">© 2025 Uxpacific. All rights reserved.</p>
+    </div>
+
+    <!-- Policies: Mobile me upar, Desktop me right -->
+    <div class="col-12 col-md-6 footer-policies mb-0 mt-0 order-1 order-md-2 text-center text-md-end">
+      <a href="privacy and policy.html">Privacy Policy</a> |
+      <a href="cookies privacy.html">Cookie Policy</a> |
+      <a href="tearm and condition.html">Terms & Conditions</a>
+    </div>
+
+  </div>
+</div>
+    
+ </footer>
+
+
+  <script>
+    document.querySelectorAll('.images-row img').forEach(img => {
+      img.addEventListener('click', () => {
+        // sab images se active class hatao
+        document.querySelectorAll('.images-row img').forEach(i => i.classList.remove('active'));
+
+        // jispe click hua usko active karo
+        img.classList.add('active');
+      });
+    });
+    
+  </script>
+
+
+  <script src="js/home.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

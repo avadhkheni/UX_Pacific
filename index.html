@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>home</title>
+  <link rel="shortcut icon" href="img/Final.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Google Fonts (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/header.css">
+</head>
+<style>
+  .tag-image {
+    position: absolute;
+    /* floating-tag के बाहर भी position control करने के लिए */
+    width: 98px;
+    height: 50px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* top और left inline style से control करेंगे */
+  }
+
+  .tag-image {
+    width: 80px;
+    height: 40px;
+    background-size: 76px 40px;
+    background-repeat: no-repeat;
+    margin-top: 5px;
+    /* div के नीचे थोड़ा space */
+  }
+
+  .cards-container {
+    width: 1240px;
+    height: 495px;
+    position: relative;
+    border-radius: 16px;
+  }
+
+  .testimonial-card {
+    width: 251px;
+    height: 234px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #5a3d89 0%, #61479b 100%);
+    box-shadow: 0 18px 30px rgba(20, 18, 30, 0.36);
+    color: #fff;
+    position: absolute;
+    padding: 18px;
+    overflow: visible;
+    opacity: 1;
+    cursor: pointer;
+    /* Each card rotated slightly */
+  }
+
+  /* Cards' specific positions and rotations */
+  .card1 {
+    left: 100px;
+    transform: rotate(-8deg);
+  }
+
+  .card11 {
+    left: 50px;
+    transform: rotate(-8deg);
+  }
+
+  .card2 {
+    left: 325px;
+    transform: rotate(-5deg);
+  }
+
+  .card3 {
+    left: 600px;
+    transform: rotate(4deg);
+  }
+
+  .card4 {
+    left: 875px;
+    transform: rotate(-7deg);
+  }
+
+  /* If you need more cards, copy format and adjust positions */
+
+  /* Star rating */
+  .stars {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    display: flex;
+    gap: 4px;
+  }
+
+  .stars svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Pill/Badge */
+  .pill {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    padding: 6px 10px;
+    font-size: 8px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-weight: 400;
+    width: 120px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quote {
+    position: absolute;
+    left: 18px;
+    top: 44px;
+    width: 220px;
+    height: 115px;
+    font-size: 15px;
+    line-height: 22px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.93);
+    overflow-wrap: break-word;
+  }
+
+  .author {
+    position: absolute;
+    left: 16px;
+    bottom: -5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 220px;
+  }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    flex: 0 0 42px;
+    background: #eee;
+
+
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .author-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .author-info .name {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .author-info .title {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  /* Active Card */
+
+  /* emoji animation*/
+
+  .main-container {
+    position: relative;
+    bottom: 310px;
+    left: 630px;
+    width: 102px;
+    height: 45px;
+
+    margin-left: 0px;
+  }
+
+  /* Brush Strokes */
+  .brush-strokes {
+    position: absolute;
+    left: 8px;
+    top: 15px;
+    width: 80px;
+    height: 79px;
+    z-index: 1;
+    transition: top 0.5s ease;
+    /* smooth move */
+  }
+
+  .brush-strokes.up {
+    top: 0px;
+  }
+
+  .brush-strokes img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Puppet */
+  .puppet {
+    position: absolute;
+    left: 22px;
+    top: -7px;
+    width: 113px;
+    height: 75px;
+  }
+
+  .puppet img {
+    width: 135%;
+    height: 100px;
+    display: block;
+    position: relative;
+    top: 0px;
+    z-index: 10;
+    transition: top 0.5s ease;
+  }
+
+
+  .puppet img.up {
+    top: -10px;
+  }
+
+
+  /* Button */
+  .fixit-btn {
+    position: absolute;
+    left: 0;
+    top: 38px;
+    width: 101px;
+    height: 45px;
+    background: #6945d5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    border: none;
+    outline: none;
+    z-index: 3;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    filter: drop-shadow(0 13px 9px #6945d520);
+  }
+
+  .fixit-btn:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    z-index: -1;
+    box-shadow: 0 0 1px 1px #9176faa0;
+    opacity: 0.9;
+    animation: btnGlow 2s infinite alternate;
+    pointer-events: none;
+  }
+
+  /* navbar*/
+  /* Common fixes for nav bar (desktop & mobile) */
+  @media (max-width: 768px) {
+    .main-container {
+      bottom: 70px;
+      left: 240px;
+    }
+	
+	.services{flex-wrap: wrap !important;}
+	.service-card {flex: auto !important;}
+	
+	
+
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll(".testimonial-card");
+    let bg = document.getElementById("m1");
+    cards.forEach(card => {
+      card.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isActive = this.dataset.active === "true";
+
+        // Reset all cards
+        cards.forEach(c => {
+          c.style.background = "";
+          c.style.color = "";
+          c.style.transform = c.dataset.originalTransform || "";
+          c.style.zIndex = "";
+          c.style.filter = "";
+          c.style.opacity = "1";
+          c.dataset.active = "false";
+          // Reset quote color
+          const quote = c.querySelector(".quote");
+          if (quote) quote.style.color = "rgba(255,255,255,0.93)";
+        });
+
+        if (!isActive) {
+          // Save original transform if not already saved
+          if (!this.dataset.originalTransform) {
+            this.dataset.originalTransform = this.style.transform;
+          }
+
+          // Activate clicked card
+          this.style.background = "#eee";
+          this.style.color = "blue";
+          const rotateVal = this.dataset.originalTransform || "rotate(0deg)";
+          this.style.transform = `${rotateVal} scale(1.05)`;
+          this.style.zIndex = "10";
+          this.dataset.active = "true";
+
+
+          // Change quote color
+          const quote = this.querySelector(".quote");
+          if (quote) quote.style.color = "blue";
+
+          // Blur others
+          cards.forEach(c => {
+            if (c !== this) {
+              c.style.filter = "blur(4px)";
+              c.style.opacity = "0.5";
+            }
+          });
+        }
+      });
+    });
+
+    // Click outside to reset all
+    document.addEventListener("click", function () {
+      cards.forEach(c => {
+        c.style.background = "";
+        c.style.color = "";
+        c.style.transform = c.dataset.originalTransform || "";
+        c.style.zIndex = "";
+        c.style.filter = "";
+        c.style.opacity = "1";
+        c.dataset.active = "false";
+        // Reset quote color
+        const quote = c.querySelector(".quote");
+        if (quote) quote.style.color = "rgba(255,255,255,0.93)";
+      });
+    });
+  });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+      const mediaQuery = window.matchMedia("(max-width: 900px)");
+      const img = document.getElementById("myImage");
+
+      function checkScreenSize(e) {
+        if (e.matches) {
+          // Screen 900px ya usse kam
+          img.src = "img/LOGO 3.png";
+          img.style.width="50px"
+        } else {
+          // Screen 900px se badi
+          img.src = "img/LOGO.png";
+          img.style.width="200px";
+        }
+      }
+
+      // Page load pe check karna
+      checkScreenSize(mediaQuery);
+
+      // Resize hone par check karna
+      mediaQuery.addEventListener("change", checkScreenSize);
+    });
+  </script>
+
+
+<body>
+  <nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <img src="img/LOGO.png" width="200" id="myImage">
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="toggler-icon top-bar"></span>
+        <span class="toggler-icon middle-bar"></span>
+        <span class="toggler-icon bottom-bar"></span>
+      </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 justify-content-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Project</a></li>
+      </ul>
+	  
+	  <ul class="navbar-nav d-lg-none text-end">
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Career</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Collaborations.html">Collaborations</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="faq.html">FAQ</a>
+          </li>
+        </ul>
+		
+		<section class="hero11 d-lg-none text-center mt-3">
+          <h1>Start your UI/UX Journey</h1>
+          <p>with creativity, innovation, and modern design.</p>
+        </section>
+      
+		<form class="d-flex">
+        
+        <a href="contact.html" style="width:155px; height:42px; text-decoration:none;" class="cta-button">
+          Contact Us <span class="arrow"></span>
+        </a>
+      </form>
+	  
+    </div>
+  </div>
+</nav>
+
+
+  <section class="hero">
+
+
+    <h1 id="heading">WE CRAFT UX THAT MAKES THEM <br>
+      <span style="font-weight:200">STAY, ENGAGE, <span style="font-weight: 800;">AND</span> CONVERT.</span>
+    </h1>
+    
+    <p class="subtext">Designing Experiences, Not Just Interfaces</p>
+    <br>
+
+    <a href="pacific.html" style="width:210px; height:42px; margin-top:0px;padding-left:27px;" class="cta-button">Book a UX Audit <span
+        class="arrow"></span></a>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="ux-header">
+      <span class="ux-badg"></span>
+      <ul class="ux-tags">
+        <marquee>
+          <li>SIMPLE</li>
+          <li>INTENTIONAL</li>
+          <li>HUMAN</li>
+          <li>SCALABLE</li>
+          <li>SMART</li>
+          <li>EMPATHETIC</li>
+          <li>MEASURED</li>
+          <li>IMPACTFUL</li>
+          <li>ACCESSIBLE</li>
+          <li>SIMPLE</li>
+          <li>INTENTIONAL</li>
+          <li>HUMAN</li>
+          <li>SCALABLE</li>
+          <li>SMART</li>
+          <li>EMPATHETIC</li>
+          <li>MEASURED</li>
+          <li>IMPACTFUL</li>
+          <li>ACCESSIBLE</li>
+          <li>SIMPLE</li>
+          <li>INTENTIONAL</li>
+          <li>HUMAN</li>
+          <li>SCALABLE</li>
+          <li>SMART</li>
+          <li>EMPATHETIC</li>
+          <li>MEASURED</li>
+          <li>IMPACTFUL</li>
+          <li>ACCESSIBLE</li>
+          <li>SIMPLE</li>
+          <li>INTENTIONAL</li>
+          <li>HUMAN</li>
+          <li>SCALABLE</li>
+          <li>SMART</li>
+          <li>EMPATHETIC</li>
+          <li>MEASURED</li>
+          <li>IMPACTFUL</li>
+          <li>ACCESSIBLE</li>
+          <li>SIMPLE</li>
+          <li>INTENTIONAL</li>
+          <li>HUMAN</li>
+          <li>SCALABLE</li>
+          <li>SMART</li>
+          <li>EMPATHETIC</li>
+          <li>MEASURED</li>
+          <li>IMPACTFUL</li>
+          <li>ACCESSIBLE</li>
+          <li>SIMPLE</li>
+          <li>INTENTIONAL</li>
+          <li>HUMAN</li>
+          <li>SCALABLE</li>
+          <li>SMART</li>
+          <li>EMPATHETIC</li>
+          <li>MEASURED</li>
+          <li>IMPACTFUL</li>
+          <li>ACCESSIBLE</li>
+        </marquee>
+      </ul>
+      <span class="ux-end"></span>
+    </div>
+  </section>
+
+  <div class="ux-content mt-5 mb-5">
+    <h3 class="ux-subtitle">
+      About us
+      <span class="ux-line"></span>
+    </h3>
+
+    <h2 class="ux-title">Where Strategy Meets <span class="highlight">Stunning</span> Design</h2>
+    <p class="ux-description">
+      We're a creative UX/UI design studio passionate about building human-centered
+      digital products that inspire, engage, and perform.
+    </p>
+    <a href="#" class="view-more">View More →</a>
+    <br>
+  </div>
+
+ <div class="ux-image-container">
+    <img src="img/b.png" alt="UX Strategy" class="ux-image" id="ii1">
+
+    <div class="floating-tag" id="d1"
+      style="top: 15%; left: 5%; width:119px; font-size:16px; transform: rotate(-13.19deg);">
+      Accessibility
+    </div>
+    <span class="tag-image" id="d66" style="top: 20%; left: 14%; background-image: url('img/shruti.png');"></span>
+
+    <div class="floating-tag" id="d3"
+      style="top: 22.5%; left: 22%; width:75px; font-size:16px; transform: rotate(15.19deg);">
+      UI/UX
+    </div>
+
+
+    <div class="floating-tag" id="d1"
+      style="top: 60%; left: 15%; width:119px; font-size:16px; transform: rotate(19.19deg);">
+      Wireframing
+    </div>
+    <span class="tag-image" id="d55" style="top: 70%; left: 24%; background-image: url('img/aradhya.png');"></span>
+
+    <div class="floating-tag transform-sm rotate-90" id="d2"
+      style="top: 77%; left: 3%; width:119px; font-size:16px; transform: rotate(25deg);">
+      Navigation
+    </div>
+
+
+    <div id="fixitBtn" style="top: 0%; left: 52%; font-size:16px;">
+      <div class="main-container">
+        <div class="brush-strokes" id="brush">
+          <img src="img/emojisad.png" id="emoj" alt="Brush Strokes" />
+        </div>
+        <div class="puppet" id="puppet">
+          <img src="img/hand.png" alt="Finger Puppet" />
+        </div>
+        <button class="fixit-btn">Fix It</button>
+      </div>
+    </div>
+    <span class="tag-image" id="d33" style="top: 20%; left: 60%; background-image: url('img/you.png');"></span>
+
+    <div class="floating-tag" id="d4"
+      style="top: 15%; left: 85%; width:138px; font-size:16px; transform: rotate(-20deg);">
+      Simplification
+    </div>
+    <span class="tag-image" id="d44" style="top: 25%; left: 90%; background-image: url('img/zulla.png');"></span>
+
+    <div class="floating-tag" id="d5"
+      style="top: 30%; left: 70%; width:140.96px; font-size:16px; transform: rotate(12.19deg);">
+      Design System
+    </div>
+
+
+    <div class="floating-tag" id="d6"
+      style="top: 50%; left: 87%; width:119px; font-size:16px; transform: rotate(18.19deg);">
+      Interaction
+    </div>
+
+    <div class="floating-tag" id="d1"
+      style="top: 73%; left: 70%; width:119px; height:40px; font-size:16px; transform: rotate(-13.19deg);">
+      Functionality
+    </div>
+    <span class="tag-image" id="d1" style="top: 80%; left: 80%; background-image: url('img/vedant.png');"></span>
+  </div>
+
+
+  <script>
+    const brush = document.getElementById("brush");
+  const puppetImg = document.querySelector(".puppet img");
+  const fixitBtn = document.getElementById("fixitBtn");
+  const emj = document.getElementById("emoj");
+  const img = document.getElementById("ii1");
+
+  let animationInterval;
+  let removeTimeout;
+
+  function animateBoth() {
+    brush.classList.add("up");
+    puppetImg.classList.add("up");
+
+    removeTimeout = setTimeout(() => {
+      brush.classList.remove("up");
+      puppetImg.classList.remove("up");
+    }, 3000);
+  }
+
+  // Start animation
+  animationInterval = setInterval(animateBoth, 4000);
+
+  fixitBtn.addEventListener("click", () => {
+    const tags = document.querySelectorAll(".floating-tag:not(.fixit-btn)");
+
+    // Change image & emoji
+    img.src = "img/b2.png";
+    emj.src = "img/emoji.png";
+    img.style.transform = "rotate(0deg)";
+    tags.forEach(tag => {
+      tag.style.transform = "rotate(0deg)";
+    });
+
+    // 🔴 Stop animation completely
+    clearInterval(animationInterval);
+    clearTimeout(removeTimeout);
+
+    // 🔴 Force keep "up"
+    brush.classList.add("up");
+    puppetImg.classList.add("up");
+  });
+  </script>
+
+  <style>
+  .services-section1 {
+      padding: 40px 0px;
+      
+    }
+
+    .services-section1 h5 {
+      color: #ccc;
+      margin-bottom: 10px;
+      font-weight: normal;
+    }
+
+    .services-section1 h1 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .services-section1 h1 span {
+      color: #7d5fff;
+    }
+
+    .services-section1 p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #ccc;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Slider Container */
+   .services-section1 .services-container1 {
+      position: relative;
+      width: 100%;
+      max-width: 434px;
+      margin: auto;
+      height: 240px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+   .services-section1 .service-card1 {
+      position: absolute;
+      top: 0;
+      transition: all 0.5s ease;
+      opacity: 0.8;
+    }
+
+   .services-section1 .service-card1 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      margin-bottom: 0px;
+      border: 1px solid;
+border-image-source: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, #2E2E3E 100%),
+linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(46, 46, 62, 0.2) 100%);
+    }
+
+    /* Center Image */
+   .services-section1 .service-card1.active {
+      width: 228px;
+      height: 180px;
+      left: 103px;
+      z-index: 3;
+      opacity: 1;
+    }
+
+    /* Left Image */
+    .services-section1 .service-card1.left {
+      width: 228px;
+      height: 180px;
+      left: -141px;
+      z-index: 2;
+      border: 1px solid;
+border-image-source: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, #2E2E3E 100%),
+linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(46, 46, 62, 0.2) 100%);
+    }
+
+    /* Right Image */
+   .services-section1 .service-card1.right {
+      width: 228px;
+      height: 180px;
+      left: 347px;
+      z-index: 2;
+      border: 1px solid;
+border-image-source: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, #2E2E3E 100%),
+linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(46, 46, 62, 0.2) 100%);
+    }
+
+   .services-section1 .service-card1 h3 {
+      background: linear-gradient(128.9deg, #6349C0 3.22%, #0E0238 100%);
+      margin-top: -5px;
+      width: 228px;
+      padding: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      color: #fff;
+      font-weight: 500;
+      border: 1px solid;
+
+border-image-source: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, #2E2E3E 100%),
+linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(46, 46, 62, 0.2) 100%);
+    border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+}
+
+.services-section1{
+  display: none;
+}
+@media screen and (max-width:600px) 
+{
+ .services-section1{
+  display: block;
+ } 
+}
+</style>
+<center>
+<section class="services-section1">
+    <h5>Our Services</h5>
+    <span class="ux-line"></span>
+    <h1>Design Solutions That<br> Put <span>Users</span> First</h1>
+    <p>
+      From sleek interfaces to seamless user flows, our portfolio reflects our 
+      commitment to crafting digital experiences that work beautifully.
+    </p>
+
+    <div class="services-container1" id="slider">
+      <!-- Card 1 -->
+      <div class="service-card1">
+        <img src="img/mobileadd.jpg" alt="Interface">
+        <h3>Interface</h3>
+      </div>
+      <!-- Card 2 -->
+      <div class="service-card1">
+        <img src="img/mobileadd2.png" alt="UX Audit">
+        <h3>UX Audit</h3>
+      </div>
+      <!-- Card 3 -->
+      <div class="service-card1">
+        <img src="img/mobileadd3.png" alt="User Flow">
+        <h3>User Flow</h3>
+      </div>
+    </div>
+  </section>
+  </center>
+
+  <script>
+    let currentIndex = 1; // default center
+    const slides1 = document.querySelectorAll('.service-card1');
+    const totalSlides = slides1.length;
+    const slider = document.getElementById("slider");
+
+    function updateSlides() {
+      slides1.forEach((slide, i) => {
+        slide.classList.remove("active", "left", "right");
+
+        if (i === currentIndex) {
+          slide.classList.add("active");
+        } else if (i === (currentIndex - 1 + totalSlides) % totalSlides) {
+          slide.classList.add("left");
+        } else if (i === (currentIndex + 1) % totalSlides) {
+          slide.classList.add("right");
+        }
+      });
+    }
+
+    function moveSlide(direction) {
+      currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+      updateSlides();
+    }
+
+    // -------- Swipe (Mobile) --------
+    let startX = 0;
+    slider.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    slider.addEventListener("touchend", (e) => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) {
+        moveSlide(1); // swipe left
+      } else if (endX - startX > 50) {
+        moveSlide(-1); // swipe right
+      }
+    });
+
+    // -------- Drag (PC) --------
+    let isDown = false;
+    let mouseStartX = 0;
+
+    slider.addEventListener("mousedown", (e) => {
+      isDown = true;
+      mouseStartX = e.clientX;
+    });
+
+    slider.addEventListener("mouseup", (e) => {
+      if (!isDown) return;
+      isDown = false;
+      let mouseEndX = e.clientX;
+
+      if (mouseStartX - mouseEndX > 50) {
+        moveSlide(1); // drag left
+      } else if (mouseEndX - mouseStartX > 50) {
+        moveSlide(-1); // drag right
+      }
+    });
+
+    slider.addEventListener("mouseleave", () => {
+      isDown = false; // prevent stuck drag
+    });
+
+    updateSlides();
+  </script>
+
+  <div class="section-title" style="margin-top:50px;">
+    <h3 class="ux-subtitle">
+      Our Services
+      <span class="ux-line"></span>
+    </h3>
+
+    <h2>Design Solutions That Put <span>User</span> First</h2>
+  </div>
+
+  <style>
+    .services {
+      display: flex;
+      gap: 20px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      /* keeps them in one line */
+    }
+
+    .service-card {
+      flex: 0 0 30%;
+      /* adjust width */
+      padding: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+  </style>
+  <div class="services">
+    <!-- Service 1 -->
+    <div class="service-card">
+      <div class="service-icon">
+        <!-- Yaha apna UI icon img tag se lagao -->
+        <img src="img/service1.png" alt="UI">
+      </div>
+      <h3>UI Design</h3>
+      <p>We design visually engaging UIs that reflect your brand, ensure accessibility, and enhance usability across
+        all devices.</p>
+      <a href="#">View Details →</a>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card">
+      <div class="service-icon">
+        <img src="img/Frame 1618872818.png" alt="Audit">
+      </div>
+      <h3>UX Audit</h3>
+      <p>Through expert analysis, we uncover usability issues, improve user flows, and help optimize your product for
+        better.</p>
+      <a href="#">View Details →</a>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-card">
+      <div class="service-icon">
+        <img src="img/Frame 1618872815 (1).png" alt="Strategy">
+      </div>
+      <h3>UX Strategy</h3>
+      <p>Defining effective user journeys and aligning business goals with user needs for impactful digital
+        experiences.</p>
+      <a href="#">View Details →</a>
+    </div>
+  </div>
+
+  <!-- Section Title -->
+  <div class="section-title" style="margin-top:120px;">
+    <h3 class="ux-subtitle">
+      Our Project
+      <span class="ux-line"></span>
+    </h3>
+
+    <center>
+      <h2>A Glimpse Into Our <span>Design Thinking</span></h2>
+
+      <p>From sleek interfaces to seamless user flows,
+        our portfolio reflects our commitment to crafting digital experiences that work beautifully.</p>
+    </center>
+  </div>
+
+  <!-- Project Section -->
+  <div class="project-container">
+
+    <!-- Left Text -->
+    <div class="project-text">
+      <h3 id="project-title">Case Study of Survey Pacific</h3>
+      <p id="project-desc" class="mb-0">
+        We revamped the website UI/UX through deep heuristic evaluation and competitive
+        benchmarking.</p>
+		<p>The result? A streamlined, user-friendly experience tailored
+        for a global audience.
+      </p>
+      <a style="width:175px; height:42px; text-decoration:none;" class="cta-button">
+        View Details <span class="arrow"></span>
+      </a>
+    </div>
+
+    <!-- Right Image Slider -->
+    <div class="project-slider">
+      <div class="main-slide">
+        <img src="img/Rectangle 5180.jpg" height="362px" class="active" alt="Project 1">
+        <img src="img/Rectangle 5179.png" height="362px" alt="Project 2">
+        <img src="img/Rectangle 5179.jpg" height="362px" alt="Project 3">
+
+        <div class="next-btn"></div>
+      </div>
+      <div class="preview-slide">
+        <img src="img/Rectangle 5179.png" id="preview-img" alt="Preview">
+      </div>
+      <div class="preview-slide">
+        <img src="img/Rectangle 5179.jpg" id="preview-img1" alt="Preview">
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- our Ecosystem -->
+  <section class="ecosystem" style="margin-top:100px;">
+
+    <h3 class="ux-subtitle">
+      Our Ecosystem
+      <span class="ux-line"></span>
+    </h3>
+    <h2>Expand Your Experience With <span>UX Pacific</span></h2>
+    <p class="description">
+      Unlock exclusive networking and learning opportunities across our Ambassador Club and Academy.Take the next step
+      in your UX career with a supportive community and hands-on resources.
+    </p>
+
+    <div class="cards">
+      <!-- Card 1 -->
+      <div class="card">
+        <h1 class="text-white">Ambassador Club</h1>
+		<span class="ux-line"></span>
+        <p>Connect, share, and grow with peers in our exclusive ambassador community.</p>
+        <span class="arrow"></span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <h1 class="text-white">UX Academy</h1>
+		<span class="ux-line"></span>
+        <p>Advance your skills through curated booklets and hands-on learning experiences through our workshops.</p>
+        <span class="arrow"></span>
+      </div>
+    </div>
+  </section>
+  <!-- our Ecosystem end -->
+
+
+  <!-- our value reviews -->
+
+  <section class="reviews-section">
+    <h5>Our Valued Reviews
+
+    </h5>
+
+    <h2>Feedback That Fuels <span>Growth</span></h2>
+    <p>Explore experiences from our clients and workshop participants. Each review offers valuable insight into how we
+      support growth, learning, and meaningful results across every project and event.</p>
+
+    <div class="reviews-grid">
+      <div class="review-images" id="m1">
+        <!-- Card 1 -->
+        <div class="testimonial-card card1"
+          style="margin-top:150px;transform:rotate(10deg);background: linear-gradient(180deg,#3a2c51 0%, #61479b 100%);">
+          <div class="stars">
+            <!-- 5 Star SVGs -->
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+          </div>
+          <div class="pill">Project Experience</div>
+          <div class="quote">We appreciate the professionalism and clarity UX Pacific brought to the process and would
+            gladly collaborate again.</div>
+          <div class="author">
+            <div class="avatar">
+              <!-- Add profile photo -->
+              <img src="img/Oval (1).png" alt="Andrew Ajai Singh" />
+            </div>
+            <div class="author-info">
+              <div class="name">Andrew Ajai Singh</div>
+              <div class="title">Distinct Buzz</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card card11"
+          style="margin-top:10px;transform:rotate(-20deg);background: linear-gradient(180deg,#3a2c51 0%, #61479b 100%);">
+          <div class="stars">
+            <!-- 5 Star SVGs -->
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+          </div>
+          <div class="pill">Project Experience</div>
+          <div class="quote">We appreciate the professionalism and clarity UX Pacific brought to the process and would
+            gladly collaborate again.</div>
+          <div class="author">
+            <div class="avatar">
+              <!-- Add profile photo -->
+              <img src="img/Oval (1).png" alt="Andrew Ajai Singh" />
+            </div>
+            <div class="author-info">
+              <div class="name">Andrew Ajai Singh</div>
+              <div class="title">Distinct Buzz</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testimonial-card card2" style="transform:rotate(25deg);">
+          <div class="stars">
+            <!-- Repeat Star SVGs same as above -->
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+          </div>
+          <div class="pill">Workshop Experience</div>
+          <div class="quote">Gained deeper knowledge, especially through the process of creating the hero and I
+            understood how structure and design come together!</div>
+          <div class="author">
+            <div class="avatar">
+              <!-- Add profile photo -->
+              <img src="img/Oval (2).png" alt="Devanshi Akhja" />
+            </div>
+            <div class="author-info">
+              <div class="name">Devanshi Akhja</div>
+              <div class="title">Student</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testimonial-card card3"
+          style="margin-top:30px;background: linear-gradient(180deg,#3a2c51 0%, #61479b 100%);">
+          <div class="stars">
+            <!-- Repeat Star SVGs -->
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+          </div>
+          <div class="pill">Workshop Experience</div>
+          <div class="quote">Overall, it was a truly great and enjoyable experience!</div>
+          <div class="author">
+            <div class="avatar">
+              <!-- Add profile photo -->
+              <img src="img/Oval (3).png" alt="Dharmik Bhavsar" />
+            </div>
+            <div class="author-info">
+              <div class="name">Dharmik Bhavsar</div>
+              <div class="title">Student</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="testimonial-card card4"
+          style="margin-top:100px;transform:rotate(15deg);background: linear-gradient(180deg,#3a2c51 0%, #61479b 100%);">
+          <div class="stars">
+            <!-- Repeat Star SVGs -->
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="#ffd166">
+              <path
+                d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.595 0 9.748l8.332-1.73L12 .587z">
+              </path>
+            </svg>
+          </div>
+          <div class="pill">Workshop Experience</div>
+          <div class="quote">Got to explore fresh and engaging activities throughout the session. They added a fun and
+            creative touch to the overall learning experience!</div>
+          <div class="author">
+            <div class="avatar">
+              <!-- Add profile photo -->
+              <img src="img/Oval.png" alt="Diya Mehta" />
+            </div>
+            <div class="author-info">
+              <div class="name">Diya Mehta</div>
+              <div class="title">Student</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- our value reviews end -->
+
+  <section class="cta-section">
+
+    <!-- Dots Background (desktop only) -->
+    <div class="dots-bg desktop-only">
+      <canvas id="dots-canvas"></canvas>
+    </div>
+
+    <div class="cta-container">
+      <!-- Left Content -->
+      <div class="cta-text" style="padding:20px;">
+        <h1>
+          Start your <span>UI/UX</span> journey with <br>
+          <span class="highlight">UXPacific Team</span>
+        </h1>
+        <p class="mt-4 mb-4" style="font-size:14px;">
+          Build your site effortlessly and showcase your work with confidence. <br> Ready to stand out? Get started today!
+        </p>
+        <a style="width:165px; height:42px; text-decoration:none;" class="cta-button">
+          Get in touch <span class="arrow"></span>
+        </a>
+      </div>
+      <div class="cta-blur-overlay"></div>
+      <!-- Right Image -->
+      <div class="cta-image">
+        <img src="img/Rectangle 5192.png" alt="UX Design" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎨 Dotted Canvas Script -->
+  <script>
+    function drawDots() {
+      var canvas = document.getElementById('dots-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.offsetWidth || 400;
+      var h = canvas.offsetHeight || 350;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+
+      var dotColor = "#FFF";
+      var spacing = 18;
+      var size = 2.1;
+      var rows = Math.floor(h / spacing), cols = Math.floor(w / spacing);
+
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          ctx.beginPath();
+          ctx.arc(x * spacing + spacing / 2, y * spacing + spacing / 2, size, 0, 2 * Math.PI);
+          ctx.fillStyle = dotColor;
+          ctx.globalAlpha = 0.17;
+          ctx.fill();
+        }
+      }
+    }
+    window.addEventListener('resize', drawDots);
+    window.addEventListener('DOMContentLoaded', drawDots);
+  </script>
+
+
+
+<link rel="stylesheet" href="css/faq.css">
+
+  <!-- FAQ Items -->
+  <section class="faq-section">
+    <div class="faq-container">
+      <div class="faq-main-container">
+        <!-- FAQ Left Side -->
+        <div class="faq-left">
+         <div class="accordion accordion-flush col-lg-12 mx-auto" id="faqAccordion">
+      <div class="accordion-item my-3 rounded-3" style="background-color: #111;">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed bg-transparent text-light f24" type="button"
+            data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            What services does UXPacific offer?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse p-20" data-bs-parent="#faqAccordion">
+          <div class="accortext-secondary f18">
+            We specialize in UI/UX design, UX audits, design systems, landing pages, and strategy consulting. Whether you're launching an MVP or scaling an enterprise platform, we craft human-first digital experiences that perform.
+          </div>
+        </div>
+      </div>
+	  
+	  <div class="accordion-item my-3 rounded-3" style="background-color: #111;">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed bg-transparent text-light f24" type="button"
+            data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+            Can I pay you in pizza and good vibes?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse " data-bs-parent="#faqAccordion">
+          <div class="accordion-body f18">
+            Tempting. But we prefer clean invoices and coffee. Good vibes are always welcome though.
+          </div>
+        </div>
+      </div>
+	  
+	  <div class="accordion-item my-3 rounded-3" style="background-color: #111;">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed bg-transparent text-light f24" type="button"
+            data-bs-toggle="collapse" data-bs-target="#collapseThree">
+            What tools do you use?
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse " data-bs-parent="#faqAccordion">
+          <div class="accordion-body f18">
+            At UXPacific, we use a modern, collaborative toolset to streamline our design process and communication. Figma is our go-to for wireframing, prototyping, and UI system building, while Sketch is used for detailed visual design. For quick, interactive prototypes and motion exploration, we work with Framer. Notion helps us organize research, manage tasks, and maintain clear project documentation. We use Slack for real-time team communication, Loom for async design walkthroughs, and Google Workspace for presentations, file sharing, and client deliverables.
+          </div>
+        </div>
+      </div>
+	  
+	  
+	  </div>
+        </div>
+
+        <!-- FAQ Right Side -->
+        <div class="faq-right">
+          <h2>
+            Frequently Asked <span>Questions?</span>
+          </h2>
+          <p>
+            Have questions? We’ve gathered answers to questions people ask us all the time (yes, even the weird ones!).
+            Still stumped? Drop us a line. We love a good question!
+          </p>
+          <div>
+            <a href="#" class="faq-link">View Details →</a>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Text Content -->
+
+    </div>
+    <!-- Tilted Images -->
+    <div class="images-row">
+      
+      <img src="img/1.jpg" class="img1" alt="workshop" style="transform:rotate(-9.89deg);  z-index:1;">
+      <img src="img/2.jpg" alt="workshop" style="transform:rotate(1.82deg);">
+      <img src="img/3.jpg" alt="workshop" style="transform:rotate(14.67deg);Left:-30px; z-index:1;">
+      <img src="img/4.jpg" alt="workshop" style="transform:rotate(-5.34deg); left:-50px;">
+      <img src="img/5.jpg" alt="workshop" style="transform:rotate(15.98deg); left:-100px;">
+      
+    </div>
+  </section>
+
+
+<style>
+    /* Footer Base */
+    @media (max-width: 768px) {
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+      }
+
+      .social-icons {
+        padding-top: 0px !important;
+        margin-left: 200px;
+        margin-top: -55px;
+      
+        width: 200px; 
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-copy {
+        margin-top: 5px;
+        font-size: 11px;
+      }
+
+      .footer-policies {
+        font-size: 10px;
+      }
+    }
+
+    .social-icons {
+      padding-top: 50px;
+    }
+
+    .social-icons a:hover {
+      background: #444;
+    }
+
+    /* Links + Contact Row */
+    .footer-links-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding:0 0px 20px;
+      font-size: 14px;
+    }
+
+    /* Bottom Bar */
+    .footer-bottom {
+      border-top: 1px solid #333;
+      text-align: center;
+      color: #aaa;
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .footer-policies {
+      margin-bottom: 18px;
+      margin-top: 20px;
+    }
+
+    .footer-copy {
+      margin-bottom: 18px;
+      margin-top: 20px;
+    }
+	
+	.ft_link{font-family: 'DM Sans';
+			font-style: normal;
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 28px;
+			color: #F5F5F5;
+			}
+
+.q_link{list-style: none; padding: 0;}
+.q_link li{padding:6px 0px;}
+.q_link li a{font-family: 'Inter';
+		font-style: normal;
+		font-weight: 200;
+		font-size: 13px;
+		line-height: 24px;
+		color: #E0E0E0;
+		text-decoration: none;
+		}
+.f_cnt{font-family: 'Inter';
+		font-style: normal;
+		font-weight: 200;
+		font-size: 13px;
+		line-height: 24px;
+		color: #E0E0E0;
+		text-decoration: none;}		
+		
+		.row {
+    display: flex
+;
+    flex-wrap: wrap;
+    gap: inherit;
+}
+  </style>
+   <div class="container pt-4 pb-3 d-none d-md-block" style="border-top:1px solid rgb(245 245 245 / 40%);"></div>
+  <div class="container" style="border: 2px solid black;">
+	<div class="row">
+		<div class="col-md-5">
+		<div class="footer-logo">
+          <img src="img/LOGO.png" alt="UX PACIFIC Logo">
+        </div>
+		<div class="social-icons">
+          <a href="#"><img src="img/in.png"></a>
+          <a href="#"><img src="img/be.png"></a>
+          <a href="#"><img src="img/inst.png"></a>
+        </div>
+		</div>
+		<div class="col-md-2 col-3">
+			 <h4 class="ft_link">Quick Links</h4>
+          <ul class="q_link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="project.html">Project</a></li>
+          </ul>
+		</div>
+		<div class="col-md-2 col-3">
+			<h4 class="ft_link">Support</h4>
+          <ul class="q_link">
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="Collaborations.html">Collaboration</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+		</div>
+		<div class="col-md-2 col-6">
+			<h4 class="ft_link">Contact Details</h4>
+          <p class="f_cnt"><i class="fas fa-map-marker-alt"></i> 404, Capstone Building, Kalgi Cross Road, Ahmedabad</p>
+          <p class="f_cnt"><i class="fas fa-phone"></i> 92740-61063</p>
+          <p class="f_cnt"><i class="fas fa-envelope"></i> social@uxpacific.com</p>
+		</div>
+		
+	</div>
+  </div>
+  
+<footer class="footer">
+    
+
+    <!-- Bottom Bar -->
+	<!-- Bottom Bar -->
+     <!-- desktop screen -->
+     <div class="container pt-4 pb-3 d-none d-md-block" style="border-top:1px solid rgb(245 245 245 / 40%);">
+  <div class="row">
+    <div class="col col-md-6">
+      <p class="" style="color:#E0E0E0;">© 2025 Uxpacific. All rights reserved.</p>
+    </div>
+    <div class="col col-md-6 footer-policies mb-0 mt-0" style="text-align:right;">
+      <a href="privacy and policy.html">Privacy Policy</a>|
+        <a href="cookies privacy.html">Cookie Policy</a>|
+        <a href="tearm and condition.html">Terms & Conditions</a>
+    </div>
+    
+  </div>
+</div>
+<!-- mobile screen -->
+	<div class="container pt-4 pb-3 d-block d-md-none" style="border-top:1px solid rgb(245 245 245 / 40%);" class="boot1">
+  <div class="row align-items-center">
+    
+    <!-- © Text: Mobile me niche, Desktop me left -->
+    <div class="col-12 col-md-6 order-2 order-md-1 text-center text-md-start">
+      <p style="color:#E0E0E0;">© 2025 Uxpacific. All rights reserved.</p>
+    </div>
+
+    <!-- Policies: Mobile me upar, Desktop me right -->
+    <div class="col-12 col-md-6 footer-policies mb-0 mt-0 order-1 order-md-2 text-center text-md-end">
+      <a href="privacy and policy.html">Privacy Policy</a> |
+      <a href="cookies privacy.html">Cookie Policy</a> |
+      <a href="tearm and condition.html">Terms & Conditions</a>
+    </div>
+
+  </div>
+</div>
+	
+    
+ </footer>
+
+  <script>
+    document.querySelectorAll('.images-row img').forEach(img => {
+      img.addEventListener('click', () => {
+
+        if (img.classList.contains('active')) {
+          img.classList.remove('active');
+        } else {
+
+          document.querySelectorAll('.images-row img').forEach(i => i.classList.remove('active'));
+          // jispe click hua usko active karo
+          img.classList.add('active');
+        }
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+
+        if (item.classList.contains('active')) {
+          item.classList.remove('active');
+        } else {
+
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+
+
+  <script src="js/home.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
